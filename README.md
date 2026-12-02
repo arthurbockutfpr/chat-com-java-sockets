@@ -25,7 +25,8 @@ build.sh                  # compila e gera os dois JARs
 
 ## Requisitos
 
-- JDK 17 ou superior (desenvolvido e testado com OpenJDK 21).
+- Java 8 ou superior para executar os JARs (compilados com `--release 8`; desenvolvidos e testados com OpenJDK 21).
+- JDK (com `javac` e `jar`) apenas para recompilar com o `build.sh`.
 
 ## Como compilar e gerar os JARs
 
