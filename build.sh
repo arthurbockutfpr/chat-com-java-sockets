@@ -1,5 +1,3 @@
-#!/bin/bash
-# Compila o projeto (compatível com Java 8 ou superior) e gera dist/Servidor.jar e dist/Cliente.jar
 set -e
 rm -rf out dist
 mkdir -p out dist
