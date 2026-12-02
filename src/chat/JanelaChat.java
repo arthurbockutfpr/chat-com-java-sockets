@@ -17,7 +17,6 @@ import javax.swing.KeyStroke;
 import javax.swing.SwingUtilities;
 
 public class JanelaChat extends JFrame {
-
     private static final long serialVersionUID = 1L;
     private static final DateTimeFormatter DATA_HORA = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
@@ -56,7 +55,6 @@ public class JanelaChat extends JFrame {
             }
         };
         botaoEnviar.addActionListener(acaoEnviar);
-
         areaEntrada.getInputMap().put(KeyStroke.getKeyStroke("ENTER"), "enviar");
         areaEntrada.getActionMap().put("enviar", acaoEnviar);
 

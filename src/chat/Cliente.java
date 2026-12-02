@@ -16,7 +16,6 @@ import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 
 public class Cliente {
-
     private static final Logger LOGGER = Logger.getLogger(Cliente.class.getName());
     private static final int PORTA_SERVIDOR = 50123;
     private static final int ESPERA_ENCERRAMENTO_SEGUNDOS = 2;
@@ -86,7 +85,7 @@ public class Cliente {
 
     public void sair() {
         encerrando = true;
-        if (saida == null) { // ainda conectando: apenas aborta
+        if (saida == null) {
             envio.shutdownNow();
             fecharSocket();
             return;

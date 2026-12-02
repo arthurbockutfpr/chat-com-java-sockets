@@ -12,7 +12,6 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 public class Servidor {
-
     private static final Logger LOGGER = Logger.getLogger(Servidor.class.getName());
     private static final int PORTA = 50123;
     private static final int TAMANHO_POOL = 5;

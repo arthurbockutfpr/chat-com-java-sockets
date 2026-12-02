@@ -12,7 +12,6 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 public class Participante implements Runnable {
-
     private static final Logger LOGGER = Logger.getLogger(Participante.class.getName());
     private static final String APELIDO_SERVIDOR = "Servidor";
 
@@ -33,8 +32,6 @@ public class Participante implements Runnable {
         LOGGER.log(Level.FINE, "Atendendo {0} na thread {1}",
                 new Object[] {socket.getRemoteSocketAddress(), Thread.currentThread().getName()});
         try (Socket conexao = socket) {
-            // A saída deve ser criada (e descarregada) antes da entrada, nos dois lados,
-            // senão cliente e servidor ficam esperando o cabeçalho um do outro.
             saida = new ObjectOutputStream(conexao.getOutputStream());
             saida.flush();
             ObjectInputStream entrada = new ObjectInputStream(conexao.getInputStream());
@@ -54,7 +51,6 @@ public class Participante implements Runnable {
         }
     }
 
-    /** Retorna false quando o participante deve encerrar. */
     private boolean tratar(Mensagem mensagem) {
         switch (mensagem.getComando()) {
             case ENTRAR:
@@ -88,11 +84,6 @@ public class Participante implements Runnable {
         fofoqueiro.execute(new ServicoMensagem(aviso, participantes));
     }
 
-    /**
-     * Envia o objeto Mensagem inteiro ao cliente. Synchronized porque o ObjectOutputStream
-     * não é thread-safe. O reset() descarta as referências guardadas pelo stream, evitando
-     * vazamento de memória e o reenvio de objetos em cache.
-     */
     public synchronized void enviar(Mensagem mensagem) throws IOException {
         saida.writeObject(mensagem);
         saida.flush();

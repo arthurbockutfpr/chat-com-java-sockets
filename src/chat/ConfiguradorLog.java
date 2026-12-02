@@ -6,7 +6,6 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 public final class ConfiguradorLog {
-
     private static final String PROPRIEDADE_NIVEL = "chat.log";
     private static final Level NIVEL_PADRAO = Level.INFO;
 
