@@ -1,5 +1,7 @@
 # Projeto Prático – Chat com Java Sockets
 
+Trabalho da disciplina **Fundamentos de Programação Concorrente** (UTFPR – Campus Toledo, Prof. Alexandre Huff).
+
 Aplicação de chat em Java com **Sockets** e **múltiplas threads**: um servidor centraliza as conexões e replica cada mensagem para todos os participantes (inclusive o emissor), e o cliente é uma janela Swing.
 
 ## Estrutura
